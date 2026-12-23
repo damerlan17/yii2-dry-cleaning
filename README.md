@@ -1,3 +1,11 @@
+# Учебный проект: Химчистка на Yii 2
+
+Инструкция установки: [LOCAL_SETUP.md](LOCAL_SETUP.md).
+
+Структура базы, услуги и статусы: [database/install.sql](database/install.sql). Пользователей, паролей и заявок в SQL-файле нет.
+
+---
+
 <p align="center">
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_dark.svg">

@@ -1,9 +1,46 @@
-# Local setup
+# Установка учебного проекта «Химчистка»
 
-1. Run composer install with PHP 8.3 or later.
-2. Copy config/db.example.php to config/db.php and set local database credentials.
-3. Copy config/web.example.php to config/web.php and replace CHANGE_ME_TO_A_RANDOM_SECRET with a securely generated random value.
-4. Restore the yii2 database from a separate SQL backup. Database contents are not stored in this repository.
-5. Run Apache with the application web directory as the public entry point.
+## Требования
 
-The local db.php and web.php files are deliberately ignored by Git.
+PHP 8.3, Composer, MySQL или совместимая MariaDB, Apache с mod_rewrite.
+Для страницы Contact включите расширение GD в php.ini и перезапустите Apache.
+
+## Установка
+
+1. Скачайте проект или клонируйте репозиторий в папку `xampp/htdocs/yii2`.
+2. Скопируйте `config/db.example.php` в `config/db.php`.
+3. Скопируйте `config/web.example.php` в `config/web.php`. В новом файле замените значение `cookieValidationKey` на пустую строку `''`.
+4. В phpMyAdmin создайте **новую пустую** базу `yii2` с кодировкой utf8mb4. Если база с таким именем уже используется, выберите другое имя.
+5. Выберите созданную базу → «Импорт» → файл `database/install.sql` → выполнить.
+6. В `config/db.php` укажите имя базы, сервер, имя пользователя и пароль именно вашего MySQL.
+7. В терминале папки проекта выполните:
+
+```powershell
+composer install --prefer-dist
+composer run-script post-install-cmd
+composer check-platform-reqs
+```
+
+Штатный post-install создаст случайный ключ cookies, если его значение пустое. Не используйте заглушку из шаблона как рабочий ключ.
+
+8. Запустите Apache и MySQL. Откройте `http://localhost/yii2/web/`.
+9. Зарегистрируйтесь: `http://localhost/yii2/web/users/create`. Готовых аккаунтов и паролей в поставке нет.
+10. Для первого администратора откройте таблицу `users` в phpMyAdmin, найдите созданную запись и измените **только** `role` с `0` на `1`. Выйдите из сайта и войдите снова. Пароль не редактируйте.
+11. Создайте второй аккаунт через регистрацию для проверки работы клиента. Его роль останется `0`.
+
+## Что находится в SQL-файле
+
+- Структура `users`, `service`, `status`, `request` и внешние ключи.
+- Четыре текущие услуги, включая учебные записи `йцу123` и `123`.
+- Статусы `в работе`, `Готово`, `Новая`: их названия используются кодом.
+- Таблицы `users` и `request` пусты: личные данные, пароли и заявки не экспортируются.
+
+Импорт рассчитан на однократное выполнение в пустой базе. Он не является обновлением существующей базы. Не удаляйте рабочую базу ради повторного импорта.
+
+## Проверка
+
+Войдите клиентом, создайте заявку и убедитесь, что она появилась в его списке. Под администратором откройте заявку, установите «Готово» и дату выполнения. Откройте квитанцию и проверьте печать.
+
+Для общего сервера администратор должен направить корень сайта на папку `web`. Настройки домена и подключения к базе выдаёт администратор сервера. Для публичного развёртывания отдельно отключите режим разработки и доступ к Gii/Debug.
+
+Локальные `config/db.php`, `config/web.php`, зависимости `vendor` и рабочие данные исключены из Git.
